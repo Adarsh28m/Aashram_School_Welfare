@@ -1,0 +1,77 @@
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+import React, { useState, useEffect } from 'react';
+import api from '../../services/api';
+import { useLanguage } from '../../context/LanguageContext';
+import { 
+  Users, CheckCircle2, HeartPulse, ShieldAlert, 
+  GraduationCap, ClipboardList, PlusCircle, Calendar 
+} from 'lucide-react';
+
+const TeacherDashboard = ({ initialTab }) => {
+  const { t } = useLanguage();
+  const [mentees, setMentees] = useState([]);
+  const [attendanceDate, setAttendanceDate] = useState(new Date().toISOString().slice(0, 10));
+  const [attendanceStates, setAttendanceStates] = useState({}); // { studentId: 'PRESENT'|'ABSENT'|'LEAVE' }
+  const [remarksStates, setRemarksStates] = useState({}); // { studentId: remarksString }
+  
+  // Tab control
+  const [subTab, setSubTab] = useState('attendance'); // 'attendance' or 'details' (health/welfare)
+
+  useEffect(() => {
+    if (initialTab) {
+      if (initialTab === 'attendance') {
+        setSubTab('attendance');
+      } else if (initialTab === 'students' || initialTab === 'health' || initialTab === 'welfare') {
+        setSubTab('details');
+      }
+    }
+  }, [initialTab]);
+
+  // Health Record Modal
+  const [showHealthModal, setShowHealthModal] = useState(false);
+  const [targetStudent, setTargetStudent] = useState(null);
+  const [height, setHeight] = useState('');
+  const [weight, setWeight] = useState('');
+  const [hemoglobin, setHemoglobin] = useState('');
+  const [bp, setBp] = useSta
+<truncated 26751 bytes>
+  className="form-select px-3 py-2 bg-white border border-slate-200 text-slate-705 rounded-xl text-xs font-bold focus:outline-none"
+                >
+                  <option value="MEDIUM">Medium Concern (Fever, pain)</option>
+                  <option value="HIGH">High Severity (Injury, breathing issues)</option>
+                  <option value="EMERGENCY">EMERGENCY (Critical, needs hospitalization)</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="d-block text-xs font-bold text-slate-500 mb-1">Describe Medical Concern *</label>
+                <textarea
+                  value={alertDescription} onChange={(e) => setAlertDescription(e.target.value)}
+                  placeholder="Detail the symptoms, issue, or help needed..."
+                  className="form-control px-3 py-2 bg-white border border-slate-208 rounded-xl text-xs font-bold focus:outline-none" rows="3" required
+                />
+              </div>
+
+              <div className="d-flex gap-2 justify-content-end pt-3">
+                <button
+                  type="button" onClick={() => setShowEmergencyModal(false)}
+                  className="btn bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold rounded-xl border border-slate-200 transition-all"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="btn bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl shadow-md"
+                >
+                  Broadcast Alert
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default TeacherDashboard;

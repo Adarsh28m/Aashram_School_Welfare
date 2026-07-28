@@ -1,0 +1,83 @@
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+import React, { useState, useEffect } from 'react';
+import api from '../../services/api';
+import { useLanguage } from '../../context/LanguageContext';
+import { 
+  Building, Utensils, Package, CalendarDays, 
+  Check, X, AlertTriangle, ArrowRightLeft, Plus, RefreshCw 
+} from 'lucide-react';
+
+const WardenDashboard = ({ initialTab }) => {
+  const { t } = useLanguage();
+  const [subTab, setSubTab] = useState('rooms'); // 'rooms' or 'meals' or 'inventory' or 'leaves'
+
+  useEffect(() => {
+    if (initialTab) {
+      if (initialTab === 'students') {
+        setSubTab('rooms');
+      } else if (initialTab === 'meals' || initialTab === 'inventory' || initialTab === 'leaves') {
+        setSubTab(initialTab);
+      }
+    }
+  }, [initialTab]);
+
+  const [students, setStudents] = useState([]);
+  const [leaves, setLeaves] = useState([]);
+  const [inventory, setInventory] = useState([]);
+  const [meals, setMeals] = useState([]);
+  
+  const [loading, setLoading] = useState(false);
+
+  // Room Allocation Form
+  const [showAllocateModal, setShowAllocateModal] = useState(false);
+  const [targetStudent, setTargetStudent] = useState(null);
+  const [building, setBuilding] = useState('Main Wing');
+  const [roomNumber, setRoomNumber] = useState('');
+
+  // Meal Log Form
+  const [mealDate, setMealDate] = useState(new Date().toISOString().slice(0, 10));
+  const [mealType, setMealType] = useState('BREAKFAST');
+  const [
+<truncated 34909 bytes>
+(e.target.value)}
+                    className="form-select px-3 py-2 bg-white border border-slate-200 text-slate-705 rounded-xl text-xs font-bold focus:outline-none"
+                  >
+                    <option value="">-- select student --</option>
+                    {students.map(s => (
+                      <option key={s.id} value={s.id}>{s.firstName} {s.lastName} ({s.studentUniqueId})</option>
+                    ))}
+                  </select>
+                </div>
+              )}
+
+              <div>
+                <label className="d-block text-xs font-bold text-slate-500 mb-1.5">Transaction Comments/Remarks</label>
+                <input
+                  type="text" value={txRemarks} onChange={(e) => setTxRemarks(e.target.value)}
+                  placeholder="e.g. Issued for Hostel Room 12" className="form-control px-3 py-2 bg-white border border-slate-200 text-slate-808 rounded-xl text-xs font-bold focus:outline-none"
+                />
+              </div>
+
+              <div className="d-flex gap-2 justify-content-end pt-3">
+                <button
+                  type="button" onClick={() => setShowTxModal(false)}
+                  className="btn bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold rounded-xl border border-slate-200 transition-all"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="btn bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-md"
+                >
+                  Save Log
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default WardenDashboard;

@@ -1,0 +1,76 @@
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+import React, { useState, useEffect } from 'react';
+import api from '../../services/api';
+import { useLanguage } from '../../context/LanguageContext';
+import { useAuth } from '../../context/AuthContext';
+import { 
+  Users, AlertCircle, FileText, CheckCircle2, UserCheck, 
+  Package, CalendarDays, Plus, UserPlus, RefreshCw, 
+  Search, ShieldAlert, BadgeInfo, Download, Trash2, ArrowUpRight, Check
+} from 'lucide-react';
+
+const AdminDashboard = ({ initialTab }) => {
+  const { t, lang } = useLanguage();
+  const { user } = useAuth();
+  
+  const [subTab, setSubTab] = useState('dashboard'); // dashboard, students, approvals, inventory, reports
+  const [metrics, setMetrics] = useState(null);
+  const [pendingUsers, setPendingUsers] = useState([]);
+  const [students, setStudents] = useState([]);
+  const [teachers, setTeachers] = useState([]);
+  const [inventory, setInventory] = useState([]);
+  const [alerts, setAlerts] = useState([]);
+  
+  const [loading, setLoading] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+
+  // Student Form Modal
+  const [showAddModal, setShowAddModal] = useState(false);
+  const [studentId, setStudentId] = useState('');
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
+  const [dob, setDob] = useState('');
+  const [gender, setGender] = useState('Boy');
+  const [grade, setGrade] = useState('5th Standard');
+  const [guardianNa
+<truncated 39283 bytes>
+:                     <select
+                      value={guardianRelation} onChange={(e) => setGuardianRelation(e.target.value)}
+                      className="form-select px-2 py-2 bg-white border border-slate-200 text-slate-700 rounded-xl text-xs font-bold focus:outline-none"
+                    >
+                      <option value="Father">Father</option>
+                      <option value="Mother">Mother</option>
+                      <option value="Uncle">Uncle</option>
+                      <option value="Aunt">Aunt</option>
+                    </select>
+                  </div>
+                </div>
+                <input
+                  type="text" value={guardianPhone} onChange={(e) => setGuardianPhone(e.target.value)}
+                  placeholder="Guardian Phone Number" className="form-control px-3 py-2 bg-white border border-slate-200 text-slate-800 rounded-xl text-xs font-semibold" required
+                />
+              </div>
+
+              <div className="d-flex gap-2 justify-content-end pt-3">
+                <button
+                  type="button" onClick={() => setShowAddModal(false)}
+                  className="btn bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold rounded-xl border border-slate-200 transition-all"
+                >
+                  {t('actionCancel')}
+                </button>
+                <button
+                  type="submit"
+                  className="btn bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-md transition-all"
+                >
+                  {t('actionSave')}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default AdminDashboard;
